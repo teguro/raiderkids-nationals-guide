@@ -562,7 +562,7 @@
     L.marker([35.58620, 139.75260]).addTo(map).bindPopup('<b>駐車場入り口</b><br>環七から分かれてスタジアム東側の道へ'),
     L.marker([35.58709, 139.75414]).addTo(map).bindPopup('<b>ファミリーマート大田DC店</b>')
   ];
-  map.fitBounds(L.featureGroup(pins).getBounds().pad(0.15));
+  map.setView([35.58830, 139.75300], 16);
   pins[0].openPopup();
 </script>
 </body>
