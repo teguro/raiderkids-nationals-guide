@@ -268,7 +268,10 @@
     text-align: center;
     line-height: 1.6;
   }
+  #venuemap { height: 340px; border-radius: 12px; margin-top: 14px; z-index: 0; }
+  .map-legend { font-size: 14px; color: #44557a; margin-top: 8px; }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <div class="wrap">
@@ -508,6 +511,8 @@
           <span class="desc">大田スタジアムのすぐ近く（東海1-3-6、約300m）です。買い忘れやお昼の調達はこちらが一番近いコンビニです。</span>
         </li>
       </ul>
+      <div id="venuemap"></div>
+      <p class="map-legend">ピンをタップすると名前が出ます。地図は拡大・移動できます。</p>
     </div>
   </section>
 
@@ -543,5 +548,16 @@
   </footer>
 
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  var map = L.map('venuemap', { scrollWheelZoom: false }).setView([35.5880, 139.7532], 16);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+  }).addTo(map);
+  L.marker([35.58887, 139.75340]).addTo(map).bindPopup('<b>サブピッチ（会場）</b>').openPopup();
+  L.marker([35.58780, 139.75180]).addTo(map).bindPopup('<b>駐車場</b><br>大田スタジアムの横・地下');
+  L.marker([35.58709, 139.75414]).addTo(map).bindPopup('<b>ファミリーマート大田DC店</b>');
+</script>
 </body>
 </html>
